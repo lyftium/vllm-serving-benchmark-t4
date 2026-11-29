@@ -44,7 +44,7 @@ The exact per-cell model, concurrency, prompt-token totals, and failures/skips a
 ## Main findings
 
 - **Batching:** Qwen2.5-0.5B fp16 went from 144.5 to 5,126.4 generated tokens/s (`max_num_seqs` 1 → 128), a 35.48× ratio between those recorded configurations.
-- **Online load:** at concurrency 1 → 32, output throughput went from 140.9 to 2,535.8 tokens/s (17.996×), while p50 inter-token latency rose from 6.85 to 11.26 ms and p95 time to first token rose from 45.2 to 164.44 ms.
+- **Online load:** at concurrency 1 → 32, output throughput went from 140.9 to 2,535.8 tokens/s (17.997×), while p50 inter-token latency rose from 6.85 to 11.26 ms and p95 time to first token rose from 45.2 to 164.44 ms.
 - **Quantization:** the 1.5B AWQ speed relationship reversed with batch size; quality also moved, so throughput alone is not enough for a selection.
 - **Tensor parallelism:** TP=2/TP=1 throughput was 0.859× at `max_num_seqs=128` on the small 0.5B model (4,401.9 vs 5,126.4 tokens/s).
 - **Prefix caching:** with a shared system prefix, request rate was 14.287 → 23.023 req/s (1.61×), at 32 output tokens per request.
