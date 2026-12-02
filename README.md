@@ -8,6 +8,8 @@ For Qwen2.5-1.5B-Instruct, AWQ throughput was **1.61× fp16 at one sequence** (8
 
 [Demo / inspection](docs/DEMO.md) · [Benchmark report](BENCHMARK.md) · [Raw results](results.json) · [Flat CSV](benchmark_results.csv) · [Benchmark notebook](notebooks/vllm-serving-benchmark-t4.ipynb) · [Protocol](PROTOCOL.md)
 
+
+**Finding:** for Qwen2.5-1.5B-Instruct, AWQ was 1.61× fp16 at one sequence and 0.50× at 128 (one run per cell).
 ## Example
 
 One raw batching cell records the model, parameters, token counts, and timing together:
