@@ -1,5 +1,7 @@
 # Demo — vLLM T4 benchmark
 
+Each published cell is one run on small instruct models (Qwen2.5-0.5B and Qwen2.5-1.5B). These figures are exploratory: one measurement per cell, on these two model sizes.
+
 Inspect the published campaign. Re-running GPU cells needs a matching Kaggle / 2×T4 environment and [`PROTOCOL.md`](../PROTOCOL.md).
 
 ## Prerequisites
