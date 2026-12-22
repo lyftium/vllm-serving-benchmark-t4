@@ -2,11 +2,11 @@
 
 ![CI](https://github.com/lyftium/vllm-serving-benchmark-t4/actions/workflows/ci.yml/badge.svg)
 
-[Demo / inspection](docs/DEMO.md) · [Benchmark report](BENCHMARK.md) · [Raw results](results.json) · [Flat CSV](benchmark_results.csv) · [Benchmark notebook](notebooks/vllm-serving-benchmark-t4.ipynb) · [Protocol](PROTOCOL.md)
+[Demo / inspection](docs/DEMO.md) · [Benchmark report](BENCHMARK.md) · [Raw results](results.json) · [Kaggle GPU repeats](repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json) · [Flat CSV](benchmark_results.csv) · [Benchmark notebook](notebooks/vllm-serving-benchmark-t4.ipynb) · [Protocol](PROTOCOL.md)
 
 ## Abstract
 
-Each headline cell is one run on small instruct models (`Qwen/Qwen2.5-0.5B-Instruct` and `Qwen/Qwen2.5-1.5B-Instruct`). These figures are exploratory: one measurement per cell, on these two model sizes. Serving optimizations do not all move in the same direction as load changes. This repository records one vLLM campaign on two Tesla T4 GPUs, comparing continuous batching, AWQ, tensor parallelism, and prefix caching. For Qwen2.5-1.5B-Instruct, AWQ throughput was 1.61× fp16 at one sequence (85.0 versus 52.7 generated tokens/s) and 0.50× fp16 at 128 sequences (1,237.3 versus 2,485.1). A separate 50-prompt exact-match check at 128 sequences scored 0.94 for AWQ and 0.98 for fp16. Recorded wall time is 19.9 minutes (`total_runtime_min` in [`results.json`](results.json)).
+Each original headline cell is one run on small instruct models (`Qwen/Qwen2.5-0.5B-Instruct` and `Qwen/Qwen2.5-1.5B-Instruct`). These figures are exploratory: one measurement per cell, on these two model sizes. Serving optimizations do not all move in the same direction as load changes. This repository records one vLLM campaign on two Tesla T4 GPUs, comparing continuous batching, AWQ, tensor parallelism, and prefix caching. For Qwen2.5-1.5B-Instruct, AWQ throughput was 1.61× fp16 at one sequence (85.0 versus 52.7 generated tokens/s) and 0.50× fp16 at 128 sequences (1,237.3 versus 2,485.1). A separate 50-prompt exact-match check at 128 sequences scored 0.94 for AWQ and 0.98 for fp16. Recorded wall time is 19.9 minutes (`total_runtime_min` in [`results.json`](results.json)). A later Kaggle GPU repeat campaign, saved in [`repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json`](repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json), remeasured the four 1.5B AWQ/fp16 cells three times. Those repeats are a separate campaign. They are not the original `results.json` run.
 
 **Keywords:** vLLM, Tesla T4, continuous batching, AWQ, tensor parallelism, prefix caching, serving latency
 
@@ -45,7 +45,7 @@ They check artifact shape. They do not rerun the GPU campaign. To repeat one off
   --quality --out tmp_batch_mns128.json
 ```
 
-A full GPU campaign was not re-run for this publication. Model names are recorded. Immutable Hugging Face revision hashes are not, so a later upstream weight change is a different artifact. The CSV `commit` value `kaggle-v2` is a campaign label.
+The original full GPU campaign was not re-run for this publication. A later Kaggle GPU session repeated only the four headline 1.5B AWQ/fp16 offline cells; those raw cells are in [`repeats/kaggle-gpu-awq-headline/`](repeats/kaggle-gpu-awq-headline/). Model names are recorded. Immutable Hugging Face revision hashes are not, so a later upstream weight change is a different artifact. The CSV `commit` value `kaggle-v2` is a campaign label.
 
 ## 2. Results
 
@@ -112,8 +112,20 @@ Shared system prefix, Qwen2.5-0.5B-Instruct, 128 requests, 130,390 prompt tokens
 
 `results.json` also stores an online AWQ 0.5B grid and an online TP = 2 slice at concurrency 1 and 16 (`experiments.c_online_awq_0.5B`, `experiments.d_tensor_parallel.online_tp2`). Those cells stay in the JSON, with no summary ratio added here.
 
+### 2.6 Kaggle GPU repeats of the headline 1.5B AWQ cells
+
+A later Kaggle GPU session (`NvidiaTeslaT4`) recorded 2× Tesla T4, the same vLLM 0.6.6.post1 stack, and TP = 1. Source: [`repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json`](repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json). This session is a separate campaign from [`results.json`](results.json). Each of the four cells ran three times. `failures` is empty. Recorded wall time is 13.9 minutes (`total_runtime_min`).
+
+| Repeat | fp16 mns=1 tok/s | AWQ mns=1 tok/s | AWQ / fp16 at 1 | fp16 mns=128 tok/s | AWQ mns=128 tok/s | AWQ / fp16 at 128 | fp16 / AWQ exact match at 128 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 62.5 | 90.5 | 1.45× | 2,589.0 | 1,294.6 | 0.50× | 0.98 / 0.94 |
+| 2 | 58.6 | 88.8 | 1.52× | 2,569.2 | 1,303.2 | 0.51× | 0.98 / 0.94 |
+| 3 | 58.5 | 89.0 | 1.52× | 2,579.7 | 1,304.7 | 0.51× | 0.98 / 0.94 |
+
+The tokens/s and exact-match values are copied from the saved cells. Each ratio is the quotient of the two saved rates in that row, rounded to two decimals. These repeats do not replace the original 1.61× and 0.50× figures in §2.3.
+
 ## 3. Limits
 
-One run per cell: no confidence interval and no multi-seed variance. One Kaggle session on two T4 GPUs and small instruct models, on the V0 engine, with synthetic prompts and fixed output lengths. Online measurements share the VM with the server. Model revision hashes were not captured. The CSV is a normalized subset; the JSON holds failures, skips, and the raw cells. Schema tests do not validate GPU performance. These cells are not a customer-cluster capacity plan and not a production SLO. The same campaign does not support a claim about larger models, vision-language models, or multiple nodes.
+The original campaign is one run per cell: no confidence interval and no multi-seed variance. The later Kaggle GPU repeats cover only the four 1.5B AWQ/fp16 offline cells, three times each. One Kaggle session on two T4 GPUs and small instruct models, on the V0 engine, with synthetic prompts and fixed output lengths. Online measurements share the VM with the server. Model revision hashes were not captured. The CSV is a normalized subset; the JSON holds failures, skips, and the raw cells. Schema tests do not validate GPU performance. These cells are not a customer-cluster capacity plan and not a production SLO. The same campaign does not support a claim about larger models, vision-language models, or multiple nodes.
 
 [Protocol](PROTOCOL.md) · [Reading guide](BENCHMARK.md) · [Detailed inspection](docs/DEMO.md) · [MIT license](LICENSE)

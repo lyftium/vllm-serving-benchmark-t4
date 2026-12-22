@@ -1,6 +1,6 @@
 # Demo — vLLM T4 benchmark
 
-Each published cell is one run on small instruct models (Qwen2.5-0.5B and Qwen2.5-1.5B). These figures are exploratory: one measurement per cell, on these two model sizes.
+Each original published cell is one run on small instruct models (Qwen2.5-0.5B and Qwen2.5-1.5B). These figures are exploratory: one measurement per cell, on these two model sizes. Later Kaggle GPU repeats of the four 1.5B AWQ/fp16 cells are saved separately and are not the original `results.json` run.
 
 Inspect the published campaign. Re-running GPU cells needs a matching Kaggle / 2×T4 environment and [`PROTOCOL.md`](../PROTOCOL.md).
 
@@ -20,9 +20,10 @@ pytest -q tests/
 
 ## Read results
 
-1. [`results.json`](../results.json) — full campaign + `derived_observations`
-2. [`benchmark_results.csv`](../benchmark_results.csv) — flat rows
-3. [`PROTOCOL.md`](../PROTOCOL.md) — hardware, engine, campaign shape
+1. [`results.json`](../results.json) — original full campaign + `derived_observations`
+2. [`repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json`](../repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json) — later Kaggle GPU repeats of the four 1.5B AWQ/fp16 cells
+3. [`benchmark_results.csv`](../benchmark_results.csv) — flat rows from the original campaign
+4. [`PROTOCOL.md`](../PROTOCOL.md) — hardware, engine, campaign shape
 
 Quote tok/s, TTFT, and quality only from those files.
 
@@ -32,6 +33,7 @@ The repository does not include the benchmark driver/source notebook, full throu
 
 ## Limitations
 
-- One run per configuration — exploratory, not multi-seed
+- Original campaign: one run per configuration — exploratory
+- Later Kaggle GPU repeats: three runs of the four 1.5B AWQ/fp16 cells only
 - 2× Tesla T4 Kaggle session — not a customer-cluster SLO
 - Do not extrapolate to larger VLMs or multi-node setups
