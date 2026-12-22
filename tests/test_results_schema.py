@@ -36,3 +36,25 @@ def test_csv_notes_flag_single_run():
         rows = list(csv.DictReader(f))
     notes = " ".join((r.get("notes") or "").lower() for r in rows)
     assert "single-run" in notes or "single run" in notes
+
+
+def test_kaggle_gpu_repeats_are_saved_and_quoted():
+    path = ROOT / "repeats" / "kaggle-gpu-awq-headline" / "awq_headline_repeats.json"
+    data = json.loads(path.read_text())
+    assert data["campaign"] == "kaggle-gpu-awq-headline-repeats"
+    assert data["failures"] == []
+    assert data["repeats_requested"] == 3
+    cells = data["cells"]
+    assert len(cells) == 12
+    readme = (ROOT / "README.md").read_text()
+    for cell in cells:
+        result = cell["result"]
+        assert result is not None
+        tok = result["generated_tokens_per_s"]
+        assert str(tok) in readme or f"{tok:,}" in readme
+        quality = (result.get("quality") or {}).get("exact_match")
+        if quality is not None:
+            assert str(quality) in readme
+    assert "separate campaign" in readme.lower()
+    original = json.loads((ROOT / "results.json").read_text())
+    assert original["environment"]["gpu_count"] == 2

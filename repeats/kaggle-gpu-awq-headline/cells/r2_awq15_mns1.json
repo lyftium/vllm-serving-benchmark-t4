@@ -1,0 +1,39 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct-AWQ",
+    "quantization": "awq",
+    "dtype": "half",
+    "tp": 1,
+    "max_num_seqs": 1,
+    "num_prompts": 32,
+    "max_tokens": 128,
+    "gpu_mem": 0.85,
+    "max_model_len": 2048,
+    "prefix_caching": false,
+    "shared_prefix": false,
+    "quality": false,
+    "out": "tmp_r2_awq15_mns1.json"
+  },
+  "load_seconds": 15.79,
+  "num_requests": 32,
+  "prompt_tokens": 1808,
+  "generated_tokens": 4096,
+  "elapsed_seconds": 46.124,
+  "generated_tokens_per_s": 88.8,
+  "total_tokens_per_s": 128.0,
+  "requests_per_s": 0.694,
+  "num_gpu_kv_blocks": 25850,
+  "torch_max_memory_allocated_gib_gpu0": 12.174,
+  "nvidia_smi_after_run": [
+    {
+      "gpu": 0,
+      "used_mib": 12747,
+      "total_mib": 15360
+    },
+    {
+      "gpu": 1,
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  ]
+}

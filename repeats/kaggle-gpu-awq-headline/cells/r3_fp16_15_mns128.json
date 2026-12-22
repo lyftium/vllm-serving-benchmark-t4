@@ -1,0 +1,347 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "quantization": null,
+    "dtype": "half",
+    "tp": 1,
+    "max_num_seqs": 128,
+    "num_prompts": 128,
+    "max_tokens": 128,
+    "gpu_mem": 0.85,
+    "max_model_len": 2048,
+    "prefix_caching": false,
+    "shared_prefix": false,
+    "quality": true,
+    "out": "tmp_r3_fp16_15_mns128.json"
+  },
+  "load_seconds": 25.29,
+  "num_requests": 128,
+  "prompt_tokens": 7254,
+  "generated_tokens": 16384,
+  "elapsed_seconds": 6.351,
+  "generated_tokens_per_s": 2579.7,
+  "total_tokens_per_s": 3721.8,
+  "requests_per_s": 20.154,
+  "num_gpu_kv_blocks": 20105,
+  "torch_max_memory_allocated_gib_gpu0": 11.819,
+  "nvidia_smi_after_run": [
+    {
+      "gpu": 0,
+      "used_mib": 13359,
+      "total_mib": 15360
+    },
+    {
+      "gpu": 1,
+      "used_mib": 3,
+      "total_mib": 15360
+    }
+  ],
+  "quality": {
+    "n": 50,
+    "exact_match": 0.98,
+    "arith_exact_match": 1.0,
+    "format_exact_match": 0.96,
+    "details": [
+      {
+        "prompt": "What is 66 + 24? Reply with only the number.",
+        "gold": "90",
+        "output": "90",
+        "correct": true
+      },
+      {
+        "prompt": "What is 10 + 21? Reply with only the number.",
+        "gold": "31",
+        "output": "31",
+        "correct": true
+      },
+      {
+        "prompt": "What is 84 + 14? Reply with only the number.",
+        "gold": "98",
+        "output": "98",
+        "correct": true
+      },
+      {
+        "prompt": "What is 95 + 98? Reply with only the number.",
+        "gold": "193",
+        "output": "193",
+        "correct": true
+      },
+      {
+        "prompt": "What is 20 + 22? Reply with only the number.",
+        "gold": "42",
+        "output": "42",
+        "correct": true
+      },
+      {
+        "prompt": "What is 55 + 40? Reply with only the number.",
+        "gold": "95",
+        "output": "95",
+        "correct": true
+      },
+      {
+        "prompt": "What is 12 + 13? Reply with only the number.",
+        "gold": "25",
+        "output": "25",
+        "correct": true
+      },
+      {
+        "prompt": "What is 12 + 54? Reply with only the number.",
+        "gold": "66",
+        "output": "66",
+        "correct": true
+      },
+      {
+        "prompt": "What is 92 + 89? Reply with only the number.",
+        "gold": "181",
+        "output": "181",
+        "correct": true
+      },
+      {
+        "prompt": "What is 71 + 88? Reply with only the number.",
+        "gold": "159",
+        "output": "159",
+        "correct": true
+      },
+      {
+        "prompt": "What is 69 + 29? Reply with only the number.",
+        "gold": "98",
+        "output": "98",
+        "correct": true
+      },
+      {
+        "prompt": "What is 21 + 33? Reply with only the number.",
+        "gold": "54",
+        "output": "54",
+        "correct": true
+      },
+      {
+        "prompt": "What is 24 + 11? Reply with only the number.",
+        "gold": "35",
+        "output": "35",
+        "correct": true
+      },
+      {
+        "prompt": "What is 74 + 72? Reply with only the number.",
+        "gold": "146",
+        "output": "146",
+        "correct": true
+      },
+      {
+        "prompt": "What is 41 + 18? Reply with only the number.",
+        "gold": "59",
+        "output": "59",
+        "correct": true
+      },
+      {
+        "prompt": "What is 95 + 79? Reply with only the number.",
+        "gold": "174",
+        "output": "174",
+        "correct": true
+      },
+      {
+        "prompt": "What is 69 + 18? Reply with only the number.",
+        "gold": "87",
+        "output": "87",
+        "correct": true
+      },
+      {
+        "prompt": "What is 86 + 96? Reply with only the number.",
+        "gold": "182",
+        "output": "182",
+        "correct": true
+      },
+      {
+        "prompt": "What is 21 + 75? Reply with only the number.",
+        "gold": "96",
+        "output": "96",
+        "correct": true
+      },
+      {
+        "prompt": "What is 84 + 15? Reply with only the number.",
+        "gold": "99",
+        "output": "99",
+        "correct": true
+      },
+      {
+        "prompt": "What is 44 + 81? Reply with only the number.",
+        "gold": "125",
+        "output": "125",
+        "correct": true
+      },
+      {
+        "prompt": "What is 18 + 92? Reply with only the number.",
+        "gold": "110",
+        "output": "110",
+        "correct": true
+      },
+      {
+        "prompt": "What is 48 + 71? Reply with only the number.",
+        "gold": "119",
+        "output": "119",
+        "correct": true
+      },
+      {
+        "prompt": "What is 55 + 44? Reply with only the number.",
+        "gold": "99",
+        "output": "99",
+        "correct": true
+      },
+      {
+        "prompt": "What is 41 + 93? Reply with only the number.",
+        "gold": "134",
+        "output": "134",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'engine' in uppercase letters, nothing else.",
+        "gold": "ENGINE",
+        "output": "ENGINE",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'valve' in uppercase letters, nothing else.",
+        "gold": "VALVE",
+        "output": "VALVE",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'sensor' in uppercase letters, nothing else.",
+        "gold": "SENSOR",
+        "output": "SENSOR",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'gearbox' in uppercase letters, nothing else.",
+        "gold": "GEARBOX",
+        "output": "GEARBOX",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'turbine' in uppercase letters, nothing else.",
+        "gold": "TURBINE",
+        "output": "TURBINE",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'rotor' in uppercase letters, nothing else.",
+        "gold": "ROTOR",
+        "output": "ROTOR",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'filter' in uppercase letters, nothing else.",
+        "gold": "FILTER",
+        "output": "FILTER",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'bearing' in uppercase letters, nothing else.",
+        "gold": "BEARING",
+        "output": "Bearing",
+        "correct": false
+      },
+      {
+        "prompt": "Reply with only the word 'piston' in uppercase letters, nothing else.",
+        "gold": "PISTON",
+        "output": "PISTON",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'nozzle' in uppercase letters, nothing else.",
+        "gold": "NOZZLE",
+        "output": "NOZZLE",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'spring' in uppercase letters, nothing else.",
+        "gold": "SPRING",
+        "output": "SPRING",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'cable' in uppercase letters, nothing else.",
+        "gold": "CABLE",
+        "output": "CABLE",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'switch' in uppercase letters, nothing else.",
+        "gold": "SWITCH",
+        "output": "SWITCH",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'relay' in uppercase letters, nothing else.",
+        "gold": "RELAY",
+        "output": "RELAY",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'motor' in uppercase letters, nothing else.",
+        "gold": "MOTOR",
+        "output": "MOTOR",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'pump' in uppercase letters, nothing else.",
+        "gold": "PUMP",
+        "output": "PUMP",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'shaft' in uppercase letters, nothing else.",
+        "gold": "SHAFT",
+        "output": "SHAFT",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'clutch' in uppercase letters, nothing else.",
+        "gold": "CLUTCH",
+        "output": "CLUTCH",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'brake' in uppercase letters, nothing else.",
+        "gold": "BRAKE",
+        "output": "BRAKE",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'wheel' in uppercase letters, nothing else.",
+        "gold": "WHEEL",
+        "output": "WHEEL",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'flange' in uppercase letters, nothing else.",
+        "gold": "FLANGE",
+        "output": "FLANGE",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'gasket' in uppercase letters, nothing else.",
+        "gold": "GASKET",
+        "output": "GASKET",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'bolt' in uppercase letters, nothing else.",
+        "gold": "BOLT",
+        "output": "BOLT",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'frame' in uppercase letters, nothing else.",
+        "gold": "FRAME",
+        "output": "FRAME",
+        "correct": true
+      },
+      {
+        "prompt": "Reply with only the word 'hinge' in uppercase letters, nothing else.",
+        "gold": "HINGE",
+        "output": "HINGE",
+        "correct": true
+      }
+    ]
+  }
+}

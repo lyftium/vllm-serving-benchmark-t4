@@ -4,7 +4,7 @@
 
 I ran one Kaggle campaign comparing offline continuous batching, online streaming load, AWQ quantization, tensor parallelism, and prefix caching. The complete notebook source, including the offline driver and streaming client, is in [`notebooks/vllm-serving-benchmark-t4.ipynb`](notebooks/vllm-serving-benchmark-t4.ipynb). The saved campaign is in [`results.json`](results.json); [`benchmark_results.csv`](benchmark_results.csv) is a flat companion table.
 
-Every number below is copied from `results.json`. Each configuration was run once. These are exploratory measurements of small models on one hardware/software combination, not an SLO or a model-quality leaderboard.
+Every number in the original campaign tables is copied from `results.json`. Each original configuration was run once. These are exploratory measurements of small models on one hardware/software combination, not an SLO or a model-quality leaderboard. Later Kaggle GPU repeats of the four headline 1.5B AWQ/fp16 cells are in [`repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json`](repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json). Those repeats are a separate campaign.
 
 ## Environment and workload
 
@@ -33,7 +33,7 @@ To re-run one offline cell after running the setup cells, this is the concrete c
 /tmp/vllm-venv/bin/python offline_bench.py   --model Qwen/Qwen2.5-0.5B-Instruct   --max-num-seqs 128 --num-prompts 128 --max-tokens 128   --gpu-mem 0.85 --max-model-len 2048   --quality --out tmp_batch_mns128.json
 ```
 
-The notebook campaign uses separate processes and varies the other settings as described below. A full GPU campaign was not re-run for this publication.
+The notebook campaign uses separate processes and varies the other settings as described below. The original full GPU campaign was not re-run for this publication. A later Kaggle GPU session repeated only the four headline 1.5B cells.
 
 ## Measurements
 
@@ -88,9 +88,20 @@ Source path: `experiments.d_tensor_parallel.offline`. Custom all-reduce was disa
 
 Source path: `experiments.e_prefix_caching`. Both runs share the same generated 30-rule system prompt; warm-up uses an unrelated prompt. The observed request-rate ratio is 1.61× for this prefill-heavy setup.
 
+### Kaggle GPU repeats: 1.5B AWQ versus fp16
+
+Later Kaggle GPU session, TP=1. Source: `repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json`. Separate from `results.json`.
+
+| Repeat | fp16 mns=1 tok/s | AWQ mns=1 tok/s | fp16 mns=128 tok/s | AWQ mns=128 tok/s | fp16 / AWQ exact match at 128 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 62.5 | 90.5 | 2,589.0 | 1,294.6 | 0.98 / 0.94 |
+| 2 | 58.6 | 88.8 | 2,569.2 | 1,303.2 | 0.98 / 0.94 |
+| 3 | 58.5 | 89.0 | 2,579.7 | 1,304.7 | 0.98 / 0.94 |
+
 ## Limitations
 
-- One run per configuration; no confidence intervals or multi-seed variance estimate.
+- Original campaign: one run per configuration; no confidence intervals or multi-seed variance estimate.
+- Later Kaggle GPU repeats: three runs of the four 1.5B AWQ/fp16 offline cells only.
 - Single Kaggle campaign on shared infrastructure; no customer cluster or capacity claim.
 - Small models, old V0 engine, synthetic prompts, and fixed output lengths.
 - Model names are recorded, but immutable Hugging Face model revision hashes are not. Exact reproduction is therefore not guaranteed if upstream model artifacts change.
