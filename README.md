@@ -6,7 +6,7 @@
 
 ## Abstract
 
-Serving optimizations do not all move in the same direction as load changes. This repository records one exploratory vLLM campaign on two Tesla T4 GPUs, comparing continuous batching, AWQ, tensor parallelism, and prefix caching. For Qwen2.5-1.5B-Instruct, AWQ throughput was 1.61× fp16 at one sequence (85.0 versus 52.7 generated tokens/s) and 0.50× fp16 at 128 sequences (1,237.3 versus 2,485.1). A separate 50-prompt exact-match check at 128 sequences scored 0.94 for AWQ and 0.98 for fp16. Each configuration was run once. Recorded wall time is 19.9 minutes (`total_runtime_min` in [`results.json`](results.json)).
+Each headline cell is one run on small instruct models (`Qwen/Qwen2.5-0.5B-Instruct` and `Qwen/Qwen2.5-1.5B-Instruct`). These figures are exploratory: one measurement per cell, on these two model sizes. Serving optimizations do not all move in the same direction as load changes. This repository records one vLLM campaign on two Tesla T4 GPUs, comparing continuous batching, AWQ, tensor parallelism, and prefix caching. For Qwen2.5-1.5B-Instruct, AWQ throughput was 1.61× fp16 at one sequence (85.0 versus 52.7 generated tokens/s) and 0.50× fp16 at 128 sequences (1,237.3 versus 2,485.1). A separate 50-prompt exact-match check at 128 sequences scored 0.94 for AWQ and 0.98 for fp16. Recorded wall time is 19.9 minutes (`total_runtime_min` in [`results.json`](results.json)).
 
 **Keywords:** vLLM, Tesla T4, continuous batching, AWQ, tensor parallelism, prefix caching, serving latency
 
