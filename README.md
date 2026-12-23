@@ -4,11 +4,18 @@
 
 [Demo / inspection](docs/DEMO.md) · [Benchmark report](BENCHMARK.md) · [Raw results](results.json) · [Kaggle GPU repeats](repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json) · [Flat CSV](benchmark_results.csv) · [Benchmark notebook](notebooks/vllm-serving-benchmark-t4.ipynb) · [Protocol](PROTOCOL.md)
 
-## Abstract
+## When does quantization help?
 
-Each original headline cell is one run on small instruct models (`Qwen/Qwen2.5-0.5B-Instruct` and `Qwen/Qwen2.5-1.5B-Instruct`). These figures are exploratory: one measurement per cell, on these two model sizes. Serving optimizations do not all move in the same direction as load changes. This repository records one vLLM campaign on two Tesla T4 GPUs, comparing continuous batching, AWQ, tensor parallelism, and prefix caching. For Qwen2.5-1.5B-Instruct, AWQ throughput was 1.61× fp16 at one sequence (85.0 versus 52.7 generated tokens/s) and 0.50× fp16 at 128 sequences (1,237.3 versus 2,485.1). A separate 50-prompt exact-match check at 128 sequences scored 0.94 for AWQ and 0.98 for fp16. Recorded wall time is 19.9 minutes (`total_runtime_min` in [`results.json`](results.json)). A later Kaggle GPU repeat campaign, saved in [`repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json`](repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json), remeasured the four 1.5B AWQ/fp16 cells three times. Those repeats are a separate campaign. They are not the original `results.json` run.
+I benchmarked Qwen2.5-1.5B-Instruct on two Tesla T4 GPUs. The faster configuration changed with the number of concurrent sequences.
 
-**Keywords:** vLLM, Tesla T4, continuous batching, AWQ, tensor parallelism, prefix caching, serving latency
+| Sequences | FP16 tokens/s | AWQ tokens/s | AWQ throughput relative to FP16 | Three later repeats |
+|---:|---:|---:|---:|---:|
+| 1 | 52.7 | 85.0 | **1.61×** | 1.45–1.52× |
+| 128 | 2,485.1 | 1,237.3 | **0.50×** | 0.50–0.51× |
+
+I would benchmark AWQ first for a single interactive request and FP16 first for a busy batch service on this hardware. At 128 sequences a separate 50-prompt check gave FP16 **0.98** exact match and AWQ **0.94**. That sample is too small to establish a general quality gap.
+
+Each original cell is one observation. The three repeats are a separate campaign. The [raw results](results.json) and [repeat measurements](repeats/kaggle-gpu-awq-headline/awq_headline_repeats.json) are available for inspection.
 
 ## 1. Method
 
