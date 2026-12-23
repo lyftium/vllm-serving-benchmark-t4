@@ -2,7 +2,7 @@
 
 Each original published cell is one run on small instruct models (Qwen2.5-0.5B and Qwen2.5-1.5B). These figures are exploratory: one measurement per cell, on these two model sizes. Later Kaggle GPU repeats of the four 1.5B AWQ/fp16 cells are saved separately and are not the original `results.json` run.
 
-Inspect the published campaign. Re-running GPU cells needs a matching Kaggle / 2×T4 environment and [`PROTOCOL.md`](../PROTOCOL.md).
+Inspect the published campaign. The source notebook, including the offline driver and streaming client, is [`notebooks/vllm-serving-benchmark-t4.ipynb`](../notebooks/vllm-serving-benchmark-t4.ipynb). Re-running GPU cells needs a matching Kaggle / 2×T4 environment and [`PROTOCOL.md`](../PROTOCOL.md).
 
 ## Prerequisites
 
@@ -25,11 +25,11 @@ pytest -q tests/
 3. [`benchmark_results.csv`](../benchmark_results.csv) — flat rows from the original campaign
 4. [`PROTOCOL.md`](../PROTOCOL.md) — hardware, engine, campaign shape
 
-Quote tok/s, TTFT, and quality only from those files.
+Quote tok/s, TTFT, and quality only from those files. The source notebook is [`notebooks/vllm-serving-benchmark-t4.ipynb`](../notebooks/vllm-serving-benchmark-t4.ipynb).
 
 ## Reproduction gaps
 
-The repository does not include the benchmark driver/source notebook, full throughput prompt corpus, immutable model commit revisions, or an exact warm-up procedure. CSV `model_revision` holds model names and `commit` holds a campaign label, not a source revision.
+The source notebook is in the repository at [`notebooks/vllm-serving-benchmark-t4.ipynb`](../notebooks/vllm-serving-benchmark-t4.ipynb). It writes the offline driver and streaming client and generates the synthetic throughput prompts, so there is no separate saved prompt corpus. Warm-up is recorded in [`PROTOCOL.md`](../PROTOCOL.md) and in the notebook. Immutable Hugging Face model commit revisions were not captured. CSV `model_revision` holds model names and `commit` holds a campaign label, not a source revision.
 
 ## Limitations
 
