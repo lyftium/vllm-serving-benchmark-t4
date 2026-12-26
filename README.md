@@ -52,6 +52,12 @@ They check artifact shape. They do not rerun the GPU campaign. To repeat one off
   --quality --out tmp_batch_mns128.json
 ```
 
+`offline_bench.py` and `online_client.py` are tracked at the repository root. They are the scripts the notebook writes into `/kaggle/working/`, so the command above resolves once the repository is the working directory. The GPU path keeps the recorded prompts, warm-up, and JSON keys. `python offline_bench.py --help` works without a GPU, and `--dry-run` runs a deterministic CPU mock: its token counts are mock counts, its timing and throughput fields are `null`, and it is not a measurement.
+
+The recorded online levels are closed-loop: every request of a level is submitted at once behind `asyncio.Semaphore(concurrency)`. `online_client.py` keeps that as the default (`--arrival-mode closed-loop`). `--arrival-mode poisson --request-rate R` is an open-loop mode: arrivals are scheduled from seeded `random.expovariate(R)` gaps and sent on schedule regardless of how many requests are still in flight. New runs also report p50 / p95 / p99. The committed `results.json` keeps only the recorded p50 / p95; no p99 was reconstructed for it.
+
+Prefix-cache hit rate was not recorded in the campaign (`experiments.e_prefix_caching` stores throughput and requests/s only), so it stays unmeasured here. For a later run, `--prefix-cache-metrics` reads vLLM `/metrics` Prometheus text (hit and query counters, optionally minus an earlier scrape, or a hit-rate gauge), and the online client also reads `usage.prompt_tokens_details.cached_tokens` when the server reports it. `--shared-prefix-tokens` sets an approximate shared-prefix length for a prefix-length sweep. If the metric is absent the hit rate is `null` with status `pending`.
+
 The original full GPU campaign was not re-run for this publication. A later Kaggle GPU session repeated only the four headline 1.5B AWQ/fp16 offline cells; those raw cells are in [`repeats/kaggle-gpu-awq-headline/`](repeats/kaggle-gpu-awq-headline/). Model names are recorded. Immutable Hugging Face revision hashes are not, so a later upstream weight change is a different artifact. The CSV `commit` value `kaggle-v2` is a campaign label.
 
 ## 2. Results
